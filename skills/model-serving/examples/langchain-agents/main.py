@@ -4,11 +4,11 @@ LangChain Agent Example
 Demonstrates ReAct agent with tools for document search and calculations.
 """
 
-from langchain.agents import create_react_agent, AgentExecutor
-from langchain.tools import Tool
+from langchain_classic.agents import create_react_agent, AgentExecutor
+from langchain_core.tools import Tool
 from langchain_openai import ChatOpenAI
-from langchain import hub
-from langchain_community.vectorstores import Qdrant
+from langchain_classic import hub
+from langchain_qdrant import QdrantVectorStore
 from langchain_openai import OpenAIEmbeddings
 from qdrant_client import QdrantClient
 import os
@@ -24,10 +24,10 @@ def init_vector_store():
         client = QdrantClient(url="http://localhost:6333")
         embeddings = OpenAIEmbeddings()
 
-        vectorstore = Qdrant(
+        vectorstore = QdrantVectorStore(
             client=client,
             collection_name="documents",
-            embeddings=embeddings
+            embedding=embeddings
         )
 
         return vectorstore
