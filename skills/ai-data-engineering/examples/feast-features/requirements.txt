@@ -1,7 +1,7 @@
 # Feast Feature Store Example Dependencies
 
 # Core Feast
-feast==0.63.0
+feast==0.67.0
 
 # Data processing
 pandas==2.2.3
