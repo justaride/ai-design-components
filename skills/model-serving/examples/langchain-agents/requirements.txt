@@ -1,16 +1,17 @@
 # LangChain Agent Dependencies
 
 # Core LangChain
-langchain==0.1.6
-langchain-core==0.1.21
-langchain-community==0.0.19
+langchain==1.5.2
+langchain-core==1.8.5
+langchain-community==0.4.2
 
 # LLM providers
-langchain-openai==0.0.5
+langchain-openai==1.8.5
 
 # Vector store
-langchain-qdrant==0.1.0
-qdrant-client==1.7.3
+langchain-qdrant==1.2.0
+qdrant-client==1.15.1
 
 # LangChain Hub (for prompts)
-langchainhub==0.1.14
+langchainhub==0.1.21
+langchain-classic==1.1.0

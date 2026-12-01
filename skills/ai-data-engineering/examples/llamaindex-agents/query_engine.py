@@ -14,7 +14,7 @@ from llama_index.core import (
 )
 from llama_index.llms.openai import OpenAI
 from llama_index.embeddings.openai import OpenAIEmbedding
-from llama_index.embeddings.voyageai import VoyageAIEmbedding
+from llama_index.embeddings.voyageai import VoyageEmbedding
 from llama_index.vector_stores.qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
 
@@ -35,7 +35,7 @@ def setup_llama_index():
     # Embeddings (Voyage AI if available)
     if os.getenv("VOYAGE_API_KEY"):
         print("Using Voyage AI embeddings")
-        Settings.embed_model = VoyageAIEmbedding(
+        Settings.embed_model = VoyageEmbedding(
             model_name="voyage-3",
             voyage_api_key=os.getenv("VOYAGE_API_KEY")
         )

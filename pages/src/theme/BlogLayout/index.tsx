@@ -4,7 +4,7 @@ import type BlogLayoutType from '@theme/BlogLayout';
 import type {WrapperProps} from '@docusaurus/types';
 import styles from './styles.module.css';
 
-type Props = WrapperProps<typeof BlogLayoutType>;
+type Props = React.PropsWithChildren<WrapperProps<typeof BlogLayoutType>>;
 
 function BlogHeader() {
   return (
@@ -23,7 +23,7 @@ function BlogHeader() {
   );
 }
 
-export default function BlogLayoutWrapper(props: Props): JSX.Element {
+export default function BlogLayoutWrapper(props: Props): React.JSX.Element {
   const {children, ...restProps} = props;
   return (
     <BlogLayout {...restProps}>

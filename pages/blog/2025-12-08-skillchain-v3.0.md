@@ -9,7 +9,7 @@ tags: [release, skillchain, features, automation, v3.0]
 
 Skillchain v3.0 represents a major milestone with complete coverage across all development domains. This release brings 76 production-ready skills, 12 category orchestrators, and a cleaner separated architecture.
 
-<!-- truncate -->
+{/* truncate */}
 
 ## What's New in v3.0
 

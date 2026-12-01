@@ -5,7 +5,7 @@ import styles from './llm-ecosystem.module.css';
 type TabName = 'venn' | 'detailed' | 'architecture' | 'agents' | 'workflows';
 type LayerName = 'foundation' | 'protocol' | 'orchestration' | 'application' | 'all';
 
-export default function LLMEcosystem(): JSX.Element {
+export default function LLMEcosystem(): React.JSX.Element {
   const [activeTab, setActiveTab] = useState<TabName>('venn');
   const [activeLayer, setActiveLayer] = useState<LayerName>('foundation');
 
