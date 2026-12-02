@@ -11,7 +11,6 @@
  * - Clear labels and legends
  */
 
-import React from 'react';
 import {
   BarChart,
   Bar,
@@ -20,8 +19,7 @@ import {
   CartesianGrid,
   Tooltip,
   Legend,
-  ResponsiveContainer,
-  Cell
+  ResponsiveContainer
 } from 'recharts';
 import { skillLibraryData, statusColors, skillLibraryStats } from './skillLibraryData';
 

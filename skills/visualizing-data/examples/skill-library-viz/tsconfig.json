@@ -12,6 +12,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
+    "tsBuildInfoFile": "./node_modules/.cache/skill-library.tsbuildinfo",
     "jsx": "react-jsx",
 
     /* Linting */

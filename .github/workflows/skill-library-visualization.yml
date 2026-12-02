@@ -1,0 +1,29 @@
+name: Build skill library visualization
+
+on:
+  pull_request:
+    paths:
+      - 'skills/visualizing-data/examples/skill-library-viz/**'
+      - '.github/workflows/skill-library-visualization.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'skills/visualizing-data/examples/skill-library-viz/**'
+      - '.github/workflows/skill-library-visualization.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: skills/visualizing-data/examples/skill-library-viz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock --no-audit
+      - run: npm run build
