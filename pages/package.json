@@ -58,6 +58,7 @@
     },
     "@docusaurus/core": {
       "tinypool": "^2.1.2"
-    }
+    },
+    "websocket-driver@<0.8.1": "^0.8.1"
   }
 }
