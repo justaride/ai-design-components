@@ -12,7 +12,7 @@
  * - WCAG 2.1 AA compliant
  */
 
-import React, { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import * as d3 from 'd3';
 import { skillLibraryData, statusColors, skillLibraryStats } from './skillLibraryData';
 
@@ -68,15 +68,15 @@ export function SkillLibrarySunburst() {
 
     // Create hierarchy
     const hierarchyData = transformDataForSunburst();
-    const root = d3.hierarchy(hierarchyData)
-      .sum((d: any) => d.value || 0)
+    const hierarchy = d3.hierarchy(hierarchyData)
+      .sum(d => d.value || 0)
       .sort((a, b) => (b.value || 0) - (a.value || 0));
 
     // Create partition layout
     const partition = d3.partition<SunburstNode>()
       .size([2 * Math.PI, radius]);
 
-    partition(root);
+    const root = partition(hierarchy);
 
     // Arc generator
     const arc = d3.arc<d3.HierarchyRectangularNode<SunburstNode>>()
@@ -96,16 +96,16 @@ export function SkillLibrarySunburst() {
     };
 
     // Create arcs
-    const paths = g.selectAll('path')
+    g.selectAll('path')
       .data(root.descendants().filter(d => d.depth > 0)) // Skip root
       .join('path')
-      .attr('d', arc as any)
+      .attr('d', arc)
       .attr('fill', getColor)
       .attr('stroke', '#FFFFFF')
       .attr('stroke-width', 2)
       .style('cursor', 'pointer')
       .style('opacity', 0.9)
-      .on('mouseenter', function(event, d) {
+      .on('mouseenter', function(_event, d) {
         d3.select(this).style('opacity', 1);
         setHoveredNode({
           name: d.data.name,
@@ -117,7 +117,7 @@ export function SkillLibrarySunburst() {
         d3.select(this).style('opacity', 0.9);
         setHoveredNode(null);
       })
-      .on('click', function(event, d) {
+      .on('click', function(_event, d) {
         setSelectedNode(d.data.name);
       });
 

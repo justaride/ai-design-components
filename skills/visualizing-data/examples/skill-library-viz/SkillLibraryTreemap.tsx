@@ -11,7 +11,6 @@
  * - Responsive design
  */
 
-import React from 'react';
 import { Treemap, ResponsiveContainer, Tooltip } from 'recharts';
 import { skillLibraryData, statusColors, skillLibraryStats } from './skillLibraryData';
 

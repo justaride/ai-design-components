@@ -10,7 +10,7 @@
  * based on data characteristics and analytical purpose.
  */
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { SkillLibraryTreemap } from './SkillLibraryTreemap';
 import { SkillLibraryBarChart } from './SkillLibraryBarChart';
 import { SkillLibrarySunburst } from './SkillLibrarySunburst';
